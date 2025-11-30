@@ -1,0 +1,16 @@
+
+services:
+  db:
+    image: mongo:6
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+    volumes:
+      - ./data/mongo:/data/db
+    command: >
+          bash -c "
+          mongod --replSet rs0 --bind_ip_all
+          "
